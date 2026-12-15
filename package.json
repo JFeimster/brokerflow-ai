@@ -34,6 +34,8 @@
     "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
     "lint": "node scripts/check-js.js",
     "test": "node scripts/run-tests.js",
+    "test:plaid:sandbox": "node scripts/distilled-connect-run.js test",
+    "preview:connect": "node scripts/distilled-connect-run.js preview",
     "test:postgres": "node scripts/run-tests.js --postgres"
   },
   "devDependencies": {
@@ -52,6 +54,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",
     "@supabase/supabase-js": "^2.118.0",
+    "plaid": "^52.2.0",
     "yazl": "3.3.1"
   },
   "overrides": {

@@ -1,0 +1,602 @@
+{
+  "id": "distilled-connect-document-requirements",
+  "version": "0.1.0",
+  "asOf": "2026-12-15",
+  "scope": "US synthetic development only",
+  "canonicalOwners": {
+    "providers": "moonshine-capital-portal",
+    "products": "moonshine-capital-portal",
+    "documentAcquisition": "brokerflow-ai/distilled-connect"
+  },
+  "sources": {
+    "portal-providers": {
+      "url": "https://github.com/JFeimster/moonshine-capital-portal/blob/main/data/funding/funding-providers.registry.json",
+      "kind": "canonical_registry",
+      "blobSha": "a0e2b9630894432b9e2f26a3d139f6d61f83861c",
+      "note": "Provider identities; not a partner document contract.",
+      "reviewedOn": "2026-12-15"
+    },
+    "portal-products": {
+      "url": "https://github.com/JFeimster/moonshine-capital-portal/blob/main/data/funding/funding-products.registry.json",
+      "kind": "canonical_registry",
+      "note": "Product IDs and provider relationships; version 0.5.0.",
+      "reviewedOn": "2026-12-15"
+    },
+    "brokerflow-templates": {
+      "url": "https://github.com/JFeimster/brokerflow-ai/blob/main/lib/documents/templates.js",
+      "kind": "canonical_code",
+      "note": "Preliminary checklist types, not verified lender requirements.",
+      "reviewedOn": "2026-12-15"
+    },
+    "dac-apply": {
+      "url": "https://davidallencapital.com/business-capital-apply/",
+      "kind": "official_public",
+      "note": "General Bank Breezy application: three bank statements, voided check, driver license.",
+      "reviewedOn": "2026-12-15"
+    },
+    "bb-checking": {
+      "url": "https://bankbreezy.com/funding/?agent-email=&agent-name=&agent-phone=&partner-id=DAC&refcode=&type=SelectFunding",
+      "kind": "official_public",
+      "note": "Published BankBreezy general application describes three recent checking statements; not a product-specific integration contract.",
+      "reviewedOn": "2026-12-15"
+    },
+    "giggle-link": {
+      "url": "https://gigglefinance.com/how-giggle-finance-works/",
+      "kind": "official_public",
+      "note": "Giggle-owned Plaid connection for the account receiving business income.",
+      "reviewedOn": "2026-12-15"
+    },
+    "giggle-paperwork": {
+      "url": "https://gigglefinance.com/how-does-gig-worker-cash-advance-work/",
+      "kind": "official_public",
+      "note": "Bank-link workflow instead of routine statement upload.",
+      "reviewedOn": "2026-12-15"
+    },
+    "rok-term": {
+      "url": "https://www.rok.biz/business-loans/term-loans/",
+      "kind": "official_public",
+      "note": "Four months business statements; above $100k prepare latest business tax return, prior-year P&L and balance sheets.",
+      "reviewedOn": "2026-12-15"
+    },
+    "uplyft-programs": {
+      "url": "https://uplyftcapital.com/programs",
+      "kind": "official_search_excerpt",
+      "note": "Search excerpt gives four months; full page extraction unavailable, exact MCA scope pending.",
+      "reviewedOn": "2026-12-15"
+    },
+    "gokap-mca": {
+      "url": "https://www.gokapital.com/gokapital-mca-guidelines/",
+      "kind": "official_public",
+      "note": "Four to six most recent complete business statements.",
+      "reviewedOn": "2026-12-15"
+    },
+    "gokap-mca-six": {
+      "url": "https://www.gokapital.com/merchant-cash-advance/",
+      "kind": "official_public",
+      "note": "Six months, government ID and card-transaction documentation described.",
+      "reviewedOn": "2026-12-15"
+    },
+    "nbc-cashflow": {
+      "url": "https://www.nationalbusinesscapital.com/business-loans/cash-flow-financing/",
+      "kind": "official_public",
+      "note": "Six months for cash flow financing; canonical nbc-term identity is not confirmed to be this product.",
+      "reviewedOn": "2026-12-15"
+    }
+  },
+  "entries": [
+    {
+      "id": "dac-corerate",
+      "providerId": "bank-breezy",
+      "productId": "dac-corerate",
+      "label": "BankBreezy CoreRate Funding",
+      "status": "sandbox_ready",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "dac-apply",
+        "bb-checking"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 3,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 3,
+            "countRange": [
+              3,
+              3
+            ],
+            "accountType": "business",
+            "accountSubtype": "checking",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        },
+        {
+          "type": "government_id",
+          "label": "Driver license",
+          "kind": "file",
+          "count": 1,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        },
+        {
+          "type": "voided_check",
+          "label": "Voided check",
+          "kind": "file",
+          "count": 1,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        }
+      ],
+      "notes": [
+        "General BankBreezy requirements mapped provisionally to CoreRate.",
+        "Three previous calendar months and business checking are development defaults; confirm actual cycle rules and account acceptance.",
+        "Application already initiated; full application completion is not inferred."
+      ]
+    },
+    {
+      "id": "dac-flexrate",
+      "providerId": "bank-breezy",
+      "productId": "dac-flexrate",
+      "label": "BankBreezy FlexRate Funding",
+      "status": "sandbox_ready",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "dac-apply",
+        "bb-checking"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 3,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 3,
+            "countRange": [
+              3,
+              3
+            ],
+            "accountType": "business",
+            "accountSubtype": "checking",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        },
+        {
+          "type": "government_id",
+          "label": "Driver license",
+          "kind": "file",
+          "count": 1,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        },
+        {
+          "type": "voided_check",
+          "label": "Voided check",
+          "kind": "file",
+          "count": 1,
+          "requirement": "required",
+          "evidence": "public_general",
+          "sourceIds": [
+            "dac-apply",
+            "bb-checking"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        }
+      ],
+      "notes": [
+        "General BankBreezy requirements mapped provisionally to FlexRate; exact product requirements unconfirmed."
+      ]
+    },
+    {
+      "id": "dac-giggle",
+      "providerId": "bank-breezy",
+      "productId": "dac-giggle",
+      "label": "Giggle Instant Approval",
+      "status": "partner_action_only",
+      "mode": "partner_bank_link",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "giggle-link",
+        "giggle-paperwork"
+      ],
+      "requirements": [
+        {
+          "type": "partner_bank_link",
+          "label": "Complete Giggle bank verification",
+          "kind": "external_action",
+          "count": 1,
+          "requirement": "required",
+          "evidence": "public_product",
+          "sourceIds": [
+            "giggle-link",
+            "giggle-paperwork"
+          ],
+          "acquisition": [
+            "partner_resume"
+          ],
+          "condition": null
+        }
+      ],
+      "notes": [
+        "Giggle is the actual verification owner; canonical providerId remains bank-breezy because the existing product registry maps it there.",
+        "No local PDF retrieval is required to satisfy this action. Do not invent a personalized resume URL.",
+        "Partner confirmation must come from an authorized source."
+      ]
+    },
+    {
+      "id": "dac-loc",
+      "providerId": "bank-breezy",
+      "productId": "dac-loc",
+      "label": "DAC Line of Credit",
+      "status": "review_required",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [],
+      "requirements": [],
+      "notes": [
+        "Exact LOC checklist not verified; no automatic document collection."
+      ]
+    },
+    {
+      "id": "dac-canada",
+      "providerId": "bank-breezy",
+      "productId": "dac-canada",
+      "label": "Canada Funding",
+      "status": "out_of_scope",
+      "mode": "unsupported",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [],
+      "requirements": [],
+      "notes": [
+        "US-only banking scope."
+      ]
+    },
+    {
+      "id": "rok-term",
+      "providerId": "rok-financial",
+      "productId": "rok-term",
+      "label": "Small Business Loans / term funding candidate",
+      "status": "review_required",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "rok-term"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 4,
+          "requirement": "required",
+          "evidence": "public_product",
+          "sourceIds": [
+            "rok-term"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 4,
+            "countRange": [
+              4,
+              4
+            ],
+            "accountType": "business",
+            "accountSubtype": "unspecified",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        },
+        {
+          "type": "business_tax_return",
+          "label": "Latest business tax return",
+          "kind": "file",
+          "count": 1,
+          "requirement": "conditional",
+          "evidence": "public_product",
+          "sourceIds": [
+            "rok-term"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": {
+            "field": "requestedAmountUsd",
+            "operator": "gt",
+            "value": 100000
+          }
+        },
+        {
+          "type": "profit_and_loss",
+          "label": "Prior-year profit and loss",
+          "kind": "file",
+          "count": 1,
+          "requirement": "conditional",
+          "evidence": "public_product",
+          "sourceIds": [
+            "rok-term"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": {
+            "field": "requestedAmountUsd",
+            "operator": "gt",
+            "value": 100000
+          }
+        },
+        {
+          "type": "balance_sheet",
+          "label": "Prior-year balance sheets",
+          "kind": "file",
+          "count": 1,
+          "requirement": "conditional",
+          "evidence": "public_product",
+          "sourceIds": [
+            "rok-term"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": {
+            "field": "requestedAmountUsd",
+            "operator": "gt",
+            "value": 100000
+          }
+        }
+      ],
+      "notes": [
+        "Public term-loan checklist mapped to existing rok-term ID; confirm exact product and conditional document dates."
+      ]
+    },
+    {
+      "id": "uplyft-mca",
+      "providerId": "uplyft-capital",
+      "productId": "uplyft-mca",
+      "label": "Merchant Cash Advance",
+      "status": "review_required",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "uplyft-programs"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 4,
+          "requirement": "required",
+          "evidence": "unconfirmed",
+          "sourceIds": [
+            "uplyft-programs"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 4,
+            "countRange": [
+              4,
+              4
+            ],
+            "accountType": "business",
+            "accountSubtype": "unspecified",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        }
+      ],
+      "notes": [
+        "Four-month count from official search excerpt only. Confirm full program requirements before enabling."
+      ]
+    },
+    {
+      "id": "gokap-mca",
+      "providerId": "gokapital",
+      "productId": "gokap-mca",
+      "label": "Merchant Cash Advance",
+      "status": "review_required",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "gokap-mca",
+        "gokap-mca-six"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 6,
+          "requirement": "required",
+          "evidence": "public_product",
+          "sourceIds": [
+            "gokap-mca",
+            "gokap-mca-six"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 6,
+            "countRange": [
+              4,
+              6
+            ],
+            "accountType": "business",
+            "accountSubtype": "unspecified",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        },
+        {
+          "type": "government_id",
+          "label": "Government-issued ID",
+          "kind": "file",
+          "count": 1,
+          "requirement": "candidate",
+          "evidence": "public_product",
+          "sourceIds": [
+            "gokap-mca-six"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        },
+        {
+          "type": "processor_statements",
+          "label": "Card processing statement",
+          "kind": "file",
+          "count": 1,
+          "requirement": "candidate",
+          "evidence": "public_product",
+          "sourceIds": [
+            "gokap-mca-six"
+          ],
+          "acquisition": [
+            "manual_pdf_upload"
+          ],
+          "condition": null
+        }
+      ],
+      "notes": [
+        "Six is a conservative synthetic test default, not permission to retrieve six live documents. Public pages vary; confirm exact count and applicability."
+      ]
+    },
+    {
+      "id": "nbc-term",
+      "providerId": "national-business-capital",
+      "productId": "nbc-term",
+      "label": "Small Business Loans \u2014 mapping review",
+      "status": "review_required",
+      "mode": "document_collection",
+      "liveEnabled": false,
+      "requiresPartnerConfirmation": true,
+      "sourceIds": [
+        "nbc-cashflow"
+      ],
+      "requirements": [
+        {
+          "type": "bank_statement",
+          "label": "Monthly bank statements",
+          "kind": "statement_series",
+          "count": 6,
+          "requirement": "required",
+          "evidence": "unconfirmed",
+          "sourceIds": [
+            "nbc-cashflow"
+          ],
+          "acquisition": [
+            "plaid_statements",
+            "manual_pdf_upload"
+          ],
+          "condition": null,
+          "statementPolicy": {
+            "mode": "previous_calendar_month_labels",
+            "count": 6,
+            "countRange": [
+              6,
+              6
+            ],
+            "accountType": "business",
+            "accountSubtype": "unspecified",
+            "singleAccount": true,
+            "periodBasis": "proposed_default",
+            "maxLatestLagDays": 62,
+            "requireConsecutive": true
+          }
+        }
+      ],
+      "notes": [
+        "Six months documented for cash-flow financing. nbc-term product mapping is unverified; do not treat this as term-loan requirements."
+      ]
+    }
+  ]
+}

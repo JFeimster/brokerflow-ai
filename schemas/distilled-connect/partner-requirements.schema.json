@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "const": "distilled-connect-document-requirements"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "asOf": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "const": "US synthetic development only"
+    },
+    "canonicalOwners": {
+      "type": "object",
+      "properties": {
+        "providers": {
+          "type": "string"
+        },
+        "products": {
+          "type": "string"
+        },
+        "documentAcquisition": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "providers",
+        "products",
+        "documentAcquisition"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "kind": {
+            "enum": [
+              "canonical_registry",
+              "canonical_code",
+              "official_public",
+              "official_search_excerpt"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "reviewedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "blobSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          }
+        },
+        "required": [
+          "url",
+          "kind",
+          "note",
+          "reviewedOn"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "providerId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "productId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,128}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "sandbox_ready",
+              "partner_action_only",
+              "review_required",
+              "out_of_scope"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "document_collection",
+              "partner_bank_link",
+              "unsupported"
+            ]
+          },
+          "liveEnabled": {
+            "const": false
+          },
+          "requiresPartnerConfirmation": {
+            "type": "boolean"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            },
+            "uniqueItems": true
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "bank_statement",
+                    "government_id",
+                    "voided_check",
+                    "business_tax_return",
+                    "profit_and_loss",
+                    "balance_sheet",
+                    "processor_statements",
+                    "partner_bank_link"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "file",
+                    "statement_series",
+                    "external_action"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 24
+                },
+                "requirement": {
+                  "enum": [
+                    "required",
+                    "conditional",
+                    "candidate"
+                  ]
+                },
+                "evidence": {
+                  "enum": [
+                    "public_general",
+                    "public_product",
+                    "unconfirmed"
+                  ]
+                },
+                "sourceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,128}$"
+                  },
+                  "uniqueItems": true
+                },
+                "acquisition": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "plaid_statements",
+                      "manual_pdf_upload",
+                      "partner_resume"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "condition": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "const": "requestedAmountUsd"
+                        },
+                        "operator": {
+                          "const": "gt"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "operator",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "statementPolicy": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "previous_calendar_month_labels",
+                        "completed_calendar_months",
+                        "latest_available",
+                        "closed_cycles"
+                      ]
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 24
+                    },
+                    "countRange": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 24
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "accountType": {
+                      "enum": [
+                        "business",
+                        "personal",
+                        "either"
+                      ]
+                    },
+                    "accountSubtype": {
+                      "enum": [
+                        "checking",
+                        "unspecified"
+                      ]
+                    },
+                    "singleAccount": {
+                      "const": true
+                    },
+                    "periodBasis": {
+                      "const": "proposed_default"
+                    },
+                    "maxLatestLagDays": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 366
+                    },
+                    "requireConsecutive": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "count",
+                    "countRange",
+                    "accountType",
+                    "accountSubtype",
+                    "singleAccount",
+                    "periodBasis",
+                    "maxLatestLagDays",
+                    "requireConsecutive"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "label",
+                "kind",
+                "count",
+                "requirement",
+                "evidence",
+                "sourceIds",
+                "acquisition",
+                "condition"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "statement_series"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "statementPolicy"
+                    ],
+                    "properties": {
+                      "type": {
+                        "const": "bank_statement"
+                      }
+                    }
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "statementPolicy"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "requirement": {
+                        "const": "conditional"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "condition": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "condition": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "maxItems": 20
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "providerId",
+          "productId",
+          "label",
+          "status",
+          "mode",
+          "liveEnabled",
+          "requiresPartnerConfirmation",
+          "sourceIds",
+          "requirements",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "asOf",
+    "scope",
+    "canonicalOwners",
+    "sources",
+    "entries"
+  ],
+  "additionalProperties": false
+}

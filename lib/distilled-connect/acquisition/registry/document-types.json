@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "entries": [
+    {
+      "id": "bank_statement",
+      "label": "Bank statement",
+      "category": "financial",
+      "sensitivity": "restricted",
+      "brokerflowType": null
+    },
+    {
+      "id": "government_id",
+      "label": "Government-issued ID",
+      "category": "identity",
+      "sensitivity": "restricted",
+      "brokerflowType": "owner_id"
+    },
+    {
+      "id": "voided_check",
+      "label": "Voided check",
+      "category": "financial",
+      "sensitivity": "restricted",
+      "brokerflowType": "voided_check"
+    },
+    {
+      "id": "business_tax_return",
+      "label": "Business tax return",
+      "category": "tax",
+      "sensitivity": "restricted",
+      "brokerflowType": null
+    },
+    {
+      "id": "profit_and_loss",
+      "label": "Profit and loss",
+      "category": "financial",
+      "sensitivity": "restricted",
+      "brokerflowType": "profit_and_loss"
+    },
+    {
+      "id": "balance_sheet",
+      "label": "Balance sheet",
+      "category": "financial",
+      "sensitivity": "restricted",
+      "brokerflowType": "balance_sheet"
+    },
+    {
+      "id": "processor_statements",
+      "label": "Payment processor statements",
+      "category": "financial",
+      "sensitivity": "restricted",
+      "brokerflowType": null
+    },
+    {
+      "id": "partner_bank_link",
+      "label": "Partner-owned bank verification",
+      "category": "external_action",
+      "sensitivity": "restricted",
+      "brokerflowType": null
+    }
+  ]
+}
